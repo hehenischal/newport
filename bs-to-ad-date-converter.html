@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BS to AD Date Converter – Nepali Date Converter (Bikram Sambat to English)</title>
+<meta name="description" content="Convert Nepali dates (Bikram Sambat, BS) to English dates (AD) and back. Accurate for BS 2000 to 2099 with weekday, free and instant.">
+<meta name="keywords" content="bs to ad converter, nepali date converter, ad to bs converter, bikram sambat converter, nepali calendar">
+<link rel="canonical" href="https://nischal.is-a.dev/bs-to-ad-date-converter.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BS to AD Date Converter – Nepali Date Converter">
+<meta property="og:description" content="Convert Bikram Sambat (BS) dates to AD and AD to BS instantly. Covers BS 2000 to 2099.">
+<meta property="og:url" content="https://nischal.is-a.dev/bs-to-ad-date-converter.html">
+<meta name="theme-color" content="#14213d">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<!-- GOOGLE ADSENSE: uncomment and replace ca-pub-XXXXXXXXXXXXXXXX after approval
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"BS to AD Date Converter","url":"https://nischal.is-a.dev/bs-to-ad-date-converter.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ne"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is BS date?","acceptedAnswer":{"@type":"Answer","text":"BS stands for Bikram Sambat, the official calendar of Nepal. It is about 56 years and 8 months ahead of the English (AD) calendar."}},
+{"@type":"Question","name":"How do I convert BS to AD?","acceptedAnswer":{"@type":"Answer","text":"Enter the BS year, month and day, and the converter shows the matching AD date and weekday instantly."}},
+{"@type":"Question","name":"Why can't the BS calendar be calculated with a simple formula?","acceptedAnswer":{"@type":"Answer","text":"Months in the BS calendar have 29 to 32 days and the length changes every year, so converters use a published lookup table for each year."}},
+{"@type":"Question","name":"Which years are supported?","acceptedAnswer":{"@type":"Answer","text":"BS 2000 to BS 2099, which is April 1943 to April 2043 in the English calendar."}}
+]}]}
+</script>
+
+<style>
+/* ===== SHARED THEME (reuse this block on every tool page) ===== */
+:root{
+  --ink:#14213d; --ink-soft:#4a5672; --paper:#f5f7fb; --surface:#ffffff;
+  --line:#d8deea; --accent:#b8143a; --accent-ink:#ffffff; --accent-soft:#fbe9ee;
+  --ok:#1b7a4b; --radius:10px; --maxw:1080px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--ink:#e8ecf6; --ink-soft:#a3adc4; --paper:#0e1526; --surface:#162038;
+        --line:#2a3858; --accent:#ff5c82; --accent-ink:#1a0a10; --accent-soft:#2a1620;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.65 "Mukta",system-ui,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.site-head{background:var(--ink);color:#fff}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.25rem;color:#fff;text-decoration:none;letter-spacing:.2px}
+.brand b{color:#ff7a99}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#cfd6e8;text-decoration:none;padding:6px 12px;border-radius:6px;font-weight:500}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+.nav small{font-size:.7rem;opacity:.75;margin-left:4px}
+
+.site-foot{margin-top:56px;background:var(--ink);color:#b9c2d9;padding:28px 0;font-size:.95rem}
+.site-foot a{color:#e6ebf7}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.site-foot nav{display:flex;gap:18px;flex-wrap:wrap}
+
+.ad{display:flex;align-items:center;justify-content:center;margin:24px auto;min-height:100px;
+    border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-soft);font-size:.8rem;background:transparent}
+.ad ins{display:block;width:100%}
+/* ===== END SHARED THEME ===== */
+
+h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.15;margin:36px 0 10px;font-weight:800}
+.lead{color:var(--ink-soft);max-width:68ch;margin:0 0 20px}
+.today{display:inline-block;background:var(--accent-soft);border-radius:8px;padding:6px 14px;margin:0 0 18px;font-weight:500}
+
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.tabs button{border:0;border-radius:0;background:transparent;padding:10px 20px}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+.fields{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:12px}
+@media(max-width:560px){.fields{grid-template-columns:1fr 1fr}.fields .f-month{grid-column:1/-1;order:-1}}
+.f label{display:block;font-weight:700;margin-bottom:4px;font-size:.95rem}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--paper);
+  color:var(--ink);font:500 1.05rem "Mukta",system-ui,sans-serif}
+input:focus,select:focus{border-color:var(--accent)}
+.adfield{max-width:280px}
+button{font:700 1rem "Mukta",sans-serif;padding:10px 18px;border-radius:8px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+.result{margin-top:18px;border-left:5px solid var(--accent);background:var(--paper);border-radius:8px;padding:14px 18px;min-height:96px}
+.result .big{font-size:clamp(1.4rem,3.5vw,2rem);font-weight:800;line-height:1.25}
+.result .sub{color:var(--ink-soft);margin-top:4px}
+.result.err{border-left-color:#c0392b}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.status{margin-left:auto;color:var(--ok);font-weight:700;min-height:1.6em}
+
+section.content{max-width:76ch;margin:40px auto 0}
+section.content h2{font-size:1.5rem;margin:34px 0 8px}
+details{border:1px solid var(--line);border-radius:8px;padding:10px 16px;margin:10px 0;background:var(--surface)}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 2px;color:var(--ink-soft)}
+table{border-collapse:collapse;width:100%;font-size:.98rem}
+th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--accent-soft)}
+.wide{overflow-x:auto}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="/">Nepali<b>Tools</b></a>
+    <nav class="nav" aria-label="Tools">
+      <a href="/preeti-to-unicode.html">Preeti to Unicode</a>
+      <a href="/bs-to-ad-date-converter.html" aria-current="page">BS to AD Date</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>BS to AD Date Converter</h1>
+  <p class="lead">Convert a Nepali date (Bikram Sambat) to an English date, or the other way round. Covers BS 2000 to 2099, with the weekday.</p>
+  <div class="today" id="today"></div>
+
+  <div class="tool">
+    <div class="tabs" role="tablist" aria-label="Conversion direction">
+      <button role="tab" id="tab-bs" aria-selected="true" aria-controls="p-bs">BS to AD</button>
+      <button role="tab" id="tab-ad" aria-selected="false" aria-controls="p-ad">AD to BS</button>
+    </div>
+
+    <div id="p-bs" role="tabpanel" aria-labelledby="tab-bs">
+      <div class="fields">
+        <div class="f"><label for="by">Year (BS)</label><input id="by" type="number" min="2000" max="2099" inputmode="numeric"></div>
+        <div class="f f-month"><label for="bm">Month</label><select id="bm"></select></div>
+        <div class="f"><label for="bd">Day</label><select id="bd"></select></div>
+      </div>
+    </div>
+
+    <div id="p-ad" role="tabpanel" aria-labelledby="tab-ad" hidden>
+      <div class="f adfield"><label for="ad">Date (AD)</label><input id="ad" type="date"></div>
+    </div>
+
+    <div class="result" id="res" aria-live="polite"></div>
+    <div class="bar">
+      <button class="primary" id="copy">Copy result</button>
+      <button id="now">Use today</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+  </div>
+
+  <div class="ad" aria-label="Advertisement">
+    <!-- AD SLOT 1: replace this comment and text with your AdSense <ins> unit
+    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script> -->
+    Ad space
+  </div>
+
+  <section class="content">
+    <h2>How to convert BS to AD</h2>
+    <p>Pick the Nepali year, month and day under <strong>BS to AD</strong>. The matching English date and weekday appear at once. To go the other way, open <strong>AD to BS</strong> and choose an English date.</p>
+
+    <h2>What is Bikram Sambat?</h2>
+    <p>Bikram Sambat (BS) is the official calendar of Nepal. It runs about 56 years and 8 months ahead of the English (AD) calendar. Its twelve months, from Baisakh to Chaitra, have between 29 and 32 days, and the length of each month changes from year to year. That is why a simple formula cannot convert the dates and converters use a lookup table.</p>
+
+    <h2>Nepali New Year (Baisakh 1) in AD</h2>
+    <div class="wide"><table>
+      <tr><th>BS year</th><th>Baisakh 1 in AD</th></tr>
+      <tr><td>2081</td><td>13 April 2024</td></tr>
+      <tr><td>2082</td><td>14 April 2025</td></tr>
+      <tr><td>2083</td><td>14 April 2026</td></tr>
+    </table></div>
+
+    <div class="ad" aria-label="Advertisement">
+      <!-- AD SLOT 2: in-article unit -->
+      Ad space
+    </div>
+
+    <h2>Nepali months</h2>
+    <p>Baisakh (बैशाख), Jestha (जेष्ठ), Ashadh (असार), Shrawan (श्रावण), Bhadra (भाद्र), Ashwin (आश्विन), Kartik (कार्तिक), Mangsir (मंसिर), Poush (पौष), Magh (माघ), Falgun (फाल्गुन) and Chaitra (चैत्र).</p>
+
+    <h2>Frequently asked questions</h2>
+    <details><summary>Which years are supported?</summary><p>BS 2000 to BS 2099, which is April 1943 to April 2043 in the English calendar.</p></details>
+    <details><summary>Is the conversion accurate?</summary><p>Yes. It uses the published month lengths for every BS year in this range. If a government notice ever differs for a specific date, the official notice applies.</p></details>
+    <details><summary>Does it work offline?</summary><p>Once the page has loaded, conversion runs in your browser with no server calls.</p></details>
+    <details><summary>Can I convert AD to BS too?</summary><p>Yes. Switch to the AD to BS tab and choose any date between April 1943 and April 2043.</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> NepaliTools. Free tools for Nepali text and dates.</span>
+    <nav aria-label="Footer">
+      <a href="/preeti-to-unicode">Preeti to Unicode</a>
+      <a href="/bs-to-ad-date-converter">BS to AD Date</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Month lengths per BS year (index 0 = Baisakh). Verified: BS 2081-01-01 = 2024-04-13.
+  var D = {"2000":[30,32,31,32,31,30,30,30,29,30,29,31],"2001":[31,31,32,31,31,31,30,29,30,29,30,30],"2002":[31,31,32,32,31,30,30,29,30,29,30,30],"2003":[31,32,31,32,31,30,30,30,29,29,30,31],"2004":[30,32,31,32,31,30,30,30,29,30,29,31],"2005":[31,31,32,31,31,31,30,29,30,29,30,30],"2006":[31,31,32,32,31,30,30,29,30,29,30,30],"2007":[31,32,31,32,31,30,30,30,29,29,30,31],"2008":[31,31,31,32,31,31,29,30,30,29,29,31],"2009":[31,31,32,31,31,31,30,29,30,29,30,30],"2010":[31,31,32,32,31,30,30,29,30,29,30,30],"2011":[31,32,31,32,31,30,30,30,29,29,30,31],"2012":[31,31,31,32,31,31,29,30,30,29,30,30],"2013":[31,31,32,31,31,31,30,29,30,29,30,30],"2014":[31,31,32,32,31,30,30,29,30,29,30,30],"2015":[31,32,31,32,31,30,30,30,29,29,30,31],"2016":[31,31,31,32,31,31,29,30,30,29,30,30],"2017":[31,31,32,31,31,31,30,29,30,29,30,30],"2018":[31,32,31,32,31,30,30,29,30,29,30,30],"2019":[31,32,31,32,31,30,30,30,29,30,29,31],"2020":[31,31,31,32,31,31,30,29,30,29,30,30],"2021":[31,31,32,31,31,31,30,29,30,29,30,30],"2022":[31,32,31,32,31,30,30,30,29,29,30,30],"2023":[31,32,31,32,31,30,30,30,29,30,29,31],"2024":[31,31,31,32,31,31,30,29,30,29,30,30],"2025":[31,31,32,31,31,31,30,29,30,29,30,30],"2026":[31,32,31,32,31,30,30,30,29,29,30,31],"2027":[30,32,31,32,31,30,30,30,29,30,29,31],"2028":[31,31,32,31,31,31,30,29,30,29,30,30],"2029":[31,31,32,31,32,30,30,29,30,29,30,30],"2030":[31,32,31,32,31,30,30,30,29,29,30,31],"2031":[30,32,31,32,31,30,30,30,29,30,29,31],"2032":[31,31,32,31,31,31,30,29,30,29,30,30],"2033":[31,31,32,32,31,30,30,29,30,29,30,30],"2034":[31,32,31,32,31,30,30,30,29,29,30,31],"2035":[30,32,31,32,31,31,29,30,30,29,29,31],"2036":[31,31,32,31,31,31,30,29,30,29,30,30],"2037":[31,31,32,32,31,30,30,29,30,29,30,30],"2038":[31,32,31,32,31,30,30,30,29,29,30,31],"2039":[31,31,31,32,31,31,29,30,30,29,30,30],"2040":[31,31,32,31,31,31,30,29,30,29,30,30],"2041":[31,31,32,32,31,30,30,29,30,29,30,30],"2042":[31,32,31,32,31,30,30,30,29,29,30,31],"2043":[31,31,31,32,31,31,29,30,30,29,30,30],"2044":[31,31,32,31,31,31,30,29,30,29,30,30],"2045":[31,32,31,32,31,30,30,29,30,29,30,30],"2046":[31,32,31,32,31,30,30,30,29,29,30,31],"2047":[31,31,31,32,31,31,30,29,30,29,30,30],"2048":[31,31,32,31,31,31,30,29,30,29,30,30],"2049":[31,32,31,32,31,30,30,30,29,29,30,30],"2050":[31,32,31,32,31,30,30,30,29,30,29,31],"2051":[31,31,31,32,31,31,30,29,30,29,30,30],"2052":[31,31,32,31,31,31,30,29,30,29,30,30],"2053":[31,32,31,32,31,30,30,30,29,29,30,30],"2054":[31,32,31,32,31,30,30,30,29,30,29,31],"2055":[31,31,32,31,31,31,30,29,30,29,30,30],"2056":[31,31,32,31,32,30,30,29,30,29,30,30],"2057":[31,32,31,32,31,30,30,30,29,29,30,31],"2058":[30,32,31,32,31,30,30,30,29,30,29,31],"2059":[31,31,32,31,31,31,30,29,30,29,30,30],"2060":[31,31,32,32,31,30,30,29,30,29,30,30],"2061":[31,32,31,32,31,30,30,30,29,29,30,31],"2062":[30,32,31,32,31,31,29,30,29,30,29,31],"2063":[31,31,32,31,31,31,30,29,30,29,30,30],"2064":[31,31,32,32,31,30,30,29,30,29,30,30],"2065":[31,32,31,32,31,30,30,30,29,29,30,31],"2066":[31,31,31,32,31,31,29,30,30,29,29,31],"2067":[31,31,32,31,31,31,30,29,30,29,30,30],"2068":[31,31,32,32,31,30,30,29,30,29,30,30],"2069":[31,32,31,32,31,30,30,30,29,29,30,31],"2070":[31,31,31,32,31,31,29,30,30,29,30,30],"2071":[31,31,32,31,31,31,30,29,30,29,30,30],"2072":[31,32,31,32,31,30,30,29,30,29,30,30],"2073":[31,32,31,32,31,30,30,30,29,29,30,31],"2074":[31,31,31,32,31,31,30,29,30,29,30,30],"2075":[31,31,32,31,31,31,30,29,30,29,30,30],"2076":[31,32,31,32,31,30,30,30,29,29,30,30],"2077":[31,32,31,32,31,30,30,30,29,30,29,31],"2078":[31,31,31,32,31,31,30,29,30,29,30,30],"2079":[31,31,32,31,31,31,30,29,30,29,30,30],"2080":[31,32,31,32,31,30,30,30,29,29,30,30],"2081":[31,32,31,32,31,30,30,30,29,30,29,31],"2082":[31,31,32,31,31,31,30,29,30,29,30,30],"2083":[31,31,32,31,31,31,30,29,30,29,30,30],"2084":[31,31,32,31,31,30,30,30,29,30,30,30],"2085":[30,32,31,32,31,30,30,30,29,30,29,31],"2086":[31,31,32,31,31,31,30,29,30,29,30,30],"2087":[31,31,32,32,31,30,30,29,30,29,30,30],"2088":[31,32,31,32,31,30,30,30,29,29,30,31],"2089":[30,32,31,32,31,30,30,30,29,30,29,31],"2090":[31,31,32,31,31,31,30,29,30,29,30,30],"2091":[31,31,32,32,31,30,30,29,30,29,30,30],"2092":[31,32,31,32,31,30,30,30,29,29,30,31],"2093":[31,31,31,32,31,31,29,30,30,29,29,31],"2094":[31,31,32,31,31,31,30,29,30,29,30,30],"2095":[31,31,32,32,31,30,30,29,30,29,30,30],"2096":[31,32,31,32,31,30,30,30,29,29,30,31],"2097":[31,31,31,32,31,31,29,30,30,29,30,30],"2098":[31,31,32,31,31,31,30,29,30,29,30,30],"2099":[31,31,32,32,31,30,30,29,30,29,30,30]};
+  var MIN=2000, MAX=2099, MS=864e5, EPOCH=Date.UTC(1943,3,14);
+  var BSM=['Baisakh','Jestha','Ashadh','Shrawan','Bhadra','Ashwin','Kartik','Mangsir','Poush','Magh','Falgun','Chaitra'];
+  var NPM=['बैशाख','जेष्ठ','असार','श्रावण','भाद्र','आश्विन','कार्तिक','मंसिर','पौष','माघ','फाल्गुन','चैत्र'];
+  var ADM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  var NPWD=['आइतबार','सोमबार','मङ्गलबार','बुधबार','बिहीबार','शुक्रबार','शनिबार'];
+  var $=function(i){return document.getElementById(i)};
+  var np=function(n){return String(n).replace(/\d/g,function(c){return '०१२३४५६७८९'[c]})};
+  var pad=function(n){return (n<10?'0':'')+n};
+
+  function yl(y){return D[y].reduce(function(a,b){return a+b},0)}
+  function bs2ad(y,m,d){var n=0,i;for(i=MIN;i<y;i++)n+=yl(i);for(i=0;i<m-1;i++)n+=D[y][i];return new Date(EPOCH+(n+d-1)*MS)}
+  function ad2bs(dt){
+    var n=Math.round((Date.UTC(dt.getUTCFullYear(),dt.getUTCMonth(),dt.getUTCDate())-EPOCH)/MS);
+    if(n<0)return null; var y=MIN;
+    while(y<=MAX&&n>=yl(y)){n-=yl(y);y++}
+    if(y>MAX)return null; var m=0;
+    while(n>=D[y][m]){n-=D[y][m];m++}
+    return {y:y,m:m+1,d:n+1};
+  }
+  var iso=function(dt){return dt.getUTCFullYear()+'-'+pad(dt.getUTCMonth()+1)+'-'+pad(dt.getUTCDate())};
+  var MAXAD=bs2ad(MAX,12,D[MAX][11]);
+
+  // ---- build selects ----
+  var bm=$('bm'), bd=$('bd'), by=$('by'), ad=$('ad'), res=$('res'), mode='bs', copyText='';
+  BSM.forEach(function(n,i){var o=document.createElement('option');o.value=i+1;o.textContent=(i+1)+' – '+n+' ('+NPM[i]+')';bm.appendChild(o)});
+  ad.min='1943-04-14'; ad.max=iso(MAXAD);
+
+  function fillDays(keep){
+    var y=+by.value, m=+bm.value, n=(y>=MIN&&y<=MAX)?D[y][m-1]:32, sel=+keep||+bd.value||1;
+    bd.innerHTML='';
+    for(var i=1;i<=n;i++){var o=document.createElement('option');o.value=i;o.textContent=i;bd.appendChild(o)}
+    bd.value=Math.min(sel,n);
+  }
+  function show(big,sub,err){
+    res.className='result'+(err?' err':'');
+    res.innerHTML='<div class="big"></div><div class="sub"></div>';
+    res.firstChild.textContent=big; res.lastChild.textContent=sub||'';
+    copyText=err?'':big+(sub?' ('+sub+')':'');
+  }
+  function calc(){
+    if(mode==='bs'){
+      var y=+by.value;
+      if(!(y>=MIN&&y<=MAX)) return show('Enter a BS year from '+MIN+' to '+MAX,'',true);
+      var dt=bs2ad(y,+bm.value,+bd.value), w=dt.getUTCDay();
+      show(dt.getUTCDate()+' '+ADM[dt.getUTCMonth()]+' '+dt.getUTCFullYear()+', '+WD[w],
+           iso(dt)+' AD · '+NPWD[w]);
+    }else{
+      if(!ad.value) return show('Choose an AD date','',true);
+      var p=ad.value.split('-'), dt2=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])), r=ad2bs(dt2);
+      if(!r) return show('Date out of range','Supported: 14 April 1943 to '+iso(MAXAD),true);
+      var w2=dt2.getUTCDay();
+      show(r.d+' '+BSM[r.m-1]+' '+r.y+', '+WD[w2],
+           np(r.y)+' '+NPM[r.m-1]+' '+np(r.d)+', '+NPWD[w2]+' · '+r.y+'-'+pad(r.m)+'-'+pad(r.d)+' BS');
+    }
+  }
+
+  // ---- today (Nepal time) ----
+  function nepalToday(){
+    var s=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kathmandu'}).split('-');
+    return new Date(Date.UTC(+s[0],+s[1]-1,+s[2]));
+  }
+  function setToday(){
+    var t=nepalToday(), r=ad2bs(t); if(!r) return;
+    by.value=r.y; bm.value=r.m; fillDays(r.d); ad.value=iso(t); calc();
+  }
+  (function(){
+    var t=nepalToday(), r=ad2bs(t);
+    if(r) $('today').textContent='Today in Nepal: '+np(r.d)+' '+NPM[r.m-1]+' '+np(r.y)+' ('+t.getUTCDate()+' '+ADM[t.getUTCMonth()]+' '+t.getUTCFullYear()+')';
+    else $('today').hidden=true;
+  })();
+
+  // ---- events ----
+  function tab(m){
+    mode=m;
+    $('tab-bs').setAttribute('aria-selected',m==='bs'); $('tab-ad').setAttribute('aria-selected',m==='ad');
+    $('p-bs').hidden=m!=='bs'; $('p-ad').hidden=m!=='ad'; calc();
+  }
+  $('tab-bs').onclick=function(){tab('bs')}; $('tab-ad').onclick=function(){tab('ad')};
+  by.addEventListener('input',function(){fillDays();calc()});
+  bm.addEventListener('change',function(){fillDays();calc()});
+  bd.addEventListener('change',calc); ad.addEventListener('input',calc);
+  $('now').onclick=setToday;
+  $('copy').onclick=function(){
+    var st=$('status'); if(!copyText){st.textContent='Nothing to copy';return}
+    (navigator.clipboard?navigator.clipboard.writeText(copyText):Promise.reject())
+      .then(function(){st.textContent='Copied!'}).catch(function(){st.textContent='Copy failed'});
+    setTimeout(function(){st.textContent=''},2000);
+  };
+  $('yr').textContent=new Date().getFullYear();
+  setToday();
+})();
+</script>
+</body>
+</html>
